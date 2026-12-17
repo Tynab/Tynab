@@ -1,0 +1,21 @@
+name: Check update manifests
+
+on:
+  pull_request:
+    paths: ["app/**", "ver/**", "sha/**", "tools/check_manifests.py", ".github/workflows/manifests.yml"]
+  push:
+    branches: [main]
+    paths: ["app/**", "ver/**", "sha/**", "tools/check_manifests.py", ".github/workflows/manifests.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check format, version, URL and SHA-256 of every MSI
+        run: python3 tools/check_manifests.py --verify-downloads
