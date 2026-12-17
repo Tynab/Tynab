@@ -1,8 +1,0 @@
-# Changes to the update manifests reach every installed app.
-# Turn on "Require review from Code Owners" in the branch rules for main
-# for this file to take effect.
-/app/   @Tynab
-/ver/   @Tynab
-/sha/   @Tynab
-/tools/ @Tynab
-/.github/ @Tynab
